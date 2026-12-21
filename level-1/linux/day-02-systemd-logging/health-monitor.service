@@ -1,0 +1,15 @@
+[Unit]
+Description=Linux System Health Monitor
+
+[Service]
+Type=simple
+User=nobody
+ExecStart=/usr/local/bin/health-monitor.sh
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
